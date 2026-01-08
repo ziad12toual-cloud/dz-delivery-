@@ -1,0 +1,162 @@
+index.html
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<title>DZ Delivery</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+body {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  background: linear-gradient(135deg, #ffcc00, #ff2e2e);
+  direction: rtl;
+}
+
+.container {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px;
+}
+
+h1 {
+  text-align: center;
+  color: #fff;
+}
+
+.card {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+}
+
+input, select, textarea, button {
+  width: 100%;
+  padding: 12px;
+  margin-top: 10px;
+  border-radius: 10px;
+  border: 1px solid #ddd;
+  font-size: 16px;
+}
+
+button {
+  background: #ff2e2e;
+  color: #fff;
+  font-weight: bold;
+  cursor: pointer;
+  border: none;
+}
+
+button:hover {
+  background: #d90000;
+}
+
+.orders {
+  background: #fff;
+  border-radius: 16px;
+  padding: 20px;
+}
+
+.order-item {
+  border-bottom: 1px solid #eee;
+  padding: 10px 0;
+}
+
+.badge {
+  display: inline-block;
+  padding: 5px 10px;
+  background: #ffcc00;
+  border-radius: 8px;
+  font-size: 13px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+  <h1>🚚 DZ Delivery</h1>
+
+  <!-- طلب جديد -->
+  <div class="card">
+    <h2>📦 طلب جديد</h2>
+
+    <input id="name" placeholder="اسم الزبون">
+    <input id="contact" placeholder="رقم الهاتف أو الإيميل">
+    <input id="address" placeholder="مكان التوصيل">
+
+    <select id="food">
+      <option>بيتزا ميغا</option>
+      <option>كسكس</option>
+      <option>زفيطي</option>
+      <option>شخشوخة</option>
+      <option>طلب خاص (اكتب بالأسفل)</option>
+    </select>
+
+    <textarea id="custom" placeholder="طلب خاص (اختياري)"></textarea>
+
+    <select id="delivery">
+      <option>🚗 سيارة</option>
+      <option>🚲 دراجة هوائية</option>
+      <option>🏍️ دراجة نارية</option>
+    </select>
+
+    <button onclick="sendOrder()">إرسال الطلب</button>
+  </div>
+
+  <!-- لوحة الطلبات -->
+  <div class="orders">
+    <h2>🧾 الطلبات (خاص بك)</h2>
+    <div id="ordersList"></div>
+  </div>
+</div>
+
+<script>
+function sendOrder() {
+  const name = document.getElementById("name").value;
+  const contact = document.getElementById("contact").value;
+  const address = document.getElementById("address").value;
+  const food = document.getElementById("food").value;
+  const custom = document.getElementById("custom").value;
+  const delivery = document.getElementById("delivery").value;
+
+  if (!name || !contact || !address) {
+    alert("عمر الحقول المطلوبة");
+    return;
+  }
+
+  const orderText = `
+👤 ${name}
+📞 ${contact}
+📍 ${address}
+🍽️ ${food}
+✏️ ${custom}
+🚚 ${delivery}
+`;
+
+  const ordersList = document.getElementById("ordersList");
+  const div = document.createElement("div");
+  div.className = "order-item";
+  div.innerHTML = `<span class="badge">طلب جديد</span><pre>${orderText}</pre>`;
+  ordersList.prepend(div);
+
+  // إرسال للإيميل (يفتح برنامج الإيميل)
+  window.location.href =
+    "mailto:ziad12toual@gmail.com?subject=طلب جديد DZ Delivery&body=" +
+    encodeURIComponent(orderText);
+
+  // SMS (يفتح تطبيق الرسائل)
+  window.open(
+    "sms:0550623147?body=" + encodeURIComponent(orderText),
+    "_blank"
+  );
+
+  alert("تم إرسال الطلب ✅");
+}
+</script>
+
+</body>
+</html>
